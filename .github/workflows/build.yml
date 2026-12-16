@@ -1,0 +1,128 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  QT_VERSION: 6.8.3
+
+jobs:
+  module:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-msvc2022-x64
+            runner: windows-2022
+            host: windows
+            arch: win64_msvc2022_64
+          - platform: linux-gcc-x64
+            runner: ubuntu-22.04
+            host: linux
+            arch: linux_gcc_64
+          - platform: macos-arm64
+            runner: macos-15
+            host: mac
+            arch: clang_64
+    defaults:
+      run:
+        shell: bash
+    env:
+      CMAKE_GENERATOR: Ninja
+      CMAKE_BUILD_TYPE: Release
+      # Ignored outside macOS.
+      CMAKE_OSX_ARCHITECTURES: arm64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          host: ${{ matrix.host }}
+          arch: ${{ matrix.arch }}
+          modules: qtshadertools
+          cache: true
+
+      - name: Set up the MSVC environment
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
+          $before = @{}
+          Get-ChildItem env: | ForEach-Object { $before[$_.Name] = $_.Value }
+          & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          Get-ChildItem env: | Where-Object { $before[$_.Name] -cne $_.Value } |
+              ForEach-Object { "$($_.Name)=$($_.Value)" >> $env:GITHUB_ENV }
+
+      - name: Install Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build xvfb libgl1-mesa-dev libgl1-mesa-dri libegl1 \
+            libfontconfig1 libxkbcommon-dev libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+            libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1
+
+      - name: Install Ninja on macOS
+        if: runner.os == 'macOS'
+        run: command -v ninja || brew install ninja
+
+      - name: Build and lint
+        run: |
+          cmake -S . -B build/ui
+          cmake --build build/ui
+          cmake --build build/ui --target all_qmllint
+          cmake --install build/ui --prefix "$PWD/dist/ui-module" --component qml-module
+
+      - name: Test the installed module
+        env:
+          # The Linux runner has no GPU. Two pixel comparisons are skipped there.
+          KRELANTIS_UI_SOFTWARE_GL: ${{ runner.os == 'Linux' && '1' || '' }}
+        run: |
+          if [ -z "$KRELANTIS_UI_SOFTWARE_GL" ]; then unset KRELANTIS_UI_SOFTWARE_GL; fi
+          import="$PWD/dist/ui-module/qml"
+          if [ "$RUNNER_OS" = Windows ]; then import=$(cygpath -m "$import"); fi
+          cmake -S tests -B build/ui-consumer "-DKRELANTIS_UI_IMPORT_PATH=$import"
+          cmake --build build/ui-consumer
+          run=()
+          if [ "$RUNNER_OS" = Linux ]; then run=(xvfb-run -a -s "-screen 0 1920x1080x24"); fi
+          if ! ${run[@]+"${run[@]}"} ctest --test-dir build/ui-consumer --output-on-failure; then
+            grep -hE -A4 'FAIL|Totals' build/ui-consumer/consumer-*.txt || true
+            exit 1
+          fi
+
+      - name: Package the module
+        id: package
+        run: |
+          version=$(sed -n 's/^project(KrelantisUi VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          name="krelantis-ui-$version-qt$QT_VERSION-${{ matrix.platform }}"
+          cmake -E chdir dist/ui-module cmake -E tar cf "../$name.zip" --format=zip qml
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: dist/${{ steps.package.outputs.name }}.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: module
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" ./*.zip --repo "$GITHUB_REPOSITORY" --draft --generate-notes

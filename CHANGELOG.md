@@ -1,0 +1,59 @@
+# Changelog
+
+## Unreleased
+
+- Licensed under the MIT License. The module package includes the license and third-party notices.
+- Added a build workflow that tests and packages the module on Windows, Linux and macOS (Apple Silicon).
+- Added `UiIcon`, with a generated colour-family fallback and an unavailable state, and `UiHotkeyField`, which records a key combination, with Gallery samples and tests.
+- Added `UiToolTip`, a themed hint with a delay and a maximum width, with a Gallery page and tests.
+- Added `UiStatusLed`, a compact presence marker whose shape distinguishes active, standby and inactive, and `UiMenu` with `UiMenuItem` and `UiMenuSeparator`, with Gallery pages and tests.
+
+- Added a dark outline around keyboard focus indicators and darkened primary button fills to improve rendered contrast.
+- Reduced bloom and streak intensity on large readouts to preserve digit contrast.
+- Drove CRT phosphor decay from elapsed frame time and cleared the residual image when the fade finishes.
+- Started the Gallery in Cinematic with the GPU grid selected. Exposed Event and Continuous as independently enabled groups with separate Interference, Noise and Scan sweep controls.
+- Enabled the full Cinematic preset in the Gallery with a GPU grid. Added independent Event and Continuous interference and noise settings, and layered Violet parallax with an adjustable strength.
+- Made signal CRT and panel CRT independently switchable. Kept Signal and Character controls independent and applied the family CRT to the tinted chart background.
+- Matched the CRT preview metrics, strength ranges and family scan patterns to the reference. Panel CRT now coats headings and controls, while signal displacement and phosphor afterglow stay on the waveform.
+- Added CRT controls for family-specific HSync, phosphor afterglow, raster build, scan beam, shadow mask and colour fringing, plus an adjustable panel overlay.
+- Added red flicker, idle interference and a brief error distortion on signal surfaces.
+- Kept the Character preview aligned across colour families and added family-specific sliders, including a finer adjustable violet depth grid.
+- Added colour-family effect controls, shared character strength, and live Blue and Violet Streak previews in the Gallery.
+- Added a short, diffuse violet streak for headings and large readouts.
+- Matched the additive bloom and independent blue-family streak of the frequency display. The Gallery applies the reference bloom presets.
+- Shaped bloom with a wider horizontal Gaussian spread and added a large, adjustable frequency readout to the Gallery.
+- Added text bloom for headings and telemetry values, and shared the scene backdrop across the Gallery's effect previews.
+- Added direct Gallery navigation between Signal, Grid, Light, Glass and Interference with shared profile and motion controls.
+- Added ambient lighting, scene emission bloom, glass blur and dispersion, and controls for parallax, noise, scan sweep and interference.
+- Added an opt-in scene and panel grid with GPU and static rendering, three alignment modes and live Gallery controls.
+- Added individual switches for scanlines, rolling band, glow and dialog refraction.
+- Added shared runtime effect settings for panel and modal dialog materials, with a Gallery page and a static software fallback.
+- Added inline key-value pairs with right-aligned values and a narrow telemetry example in the Gallery.
+- Kept the indeterminate progress bar moving at half speed with Reduced Motion enabled.
+- Added a continuous slider alongside the stepped slider in the Gallery.
+- Added themed sliders and progress bars, including a stationary indeterminate state for Reduced Motion and dedicated Gallery pages.
+- Centred the status symbols inside their rings using explicit stroke geometry.
+- Added themed status indicators and key-value pairs, with Gallery examples of connection states and updating, wrapping metrics.
+- Simplified the Gallery's Dialog page to a single button that opens the modal example.
+- Matched the dialog to the chamfered panel frame and added an optional subtitle and an accent divider.
+- Added `UiDialog` with a themed modal overlay, a Gallery confirmation example and independent consumer tests.
+- Added descriptive subtitles to all Gallery pages and to the component sidebar.
+- Added `UiTitle` with page and section variants for Gallery headings and panel headers.
+- Brought the panel heading closer to the top edge, applied display and monospace fonts, and added an optional decorative glyph.
+- Added `UiPanel` with a chamfered family-tinted frame, optional heading and header tools, and a dedicated Gallery page.
+- Added the Neutral colour family to the theme catalogue and Gallery picker.
+- Split the Gallery into component pages with sidebar navigation and a shared colour-family picker. The list page scrolls within the list.
+- Added `UiListView` for scrollable single selection, with a Gallery example and independent consumer tests.
+- Matched the reference tab highlight with a full accent outline and darker translucent fills for inactive tabs.
+- Added `UiTabBar` for horizontal tabs and vertical navigation, with Gallery examples and independent consumer tests.
+- Applied the compact reference switch styling and added `I` and `0` marks for on and off.
+- Added themed `UiSelect` and `UiSwitch` controls, plus interactive Gallery examples and independent consumer tests.
+- Added `UiTextField` with themed editing, focus, error and disabled states, plus interactive Gallery examples and independent consumer tests.
+- Packaged `krelantis.ui 1.0` as a Qt Quick module and added the first Gallery and independent consumer test.
+- Adjusted the primary button fills to meet 4.5:1 label contrast across the default colour families.
+- Made theme overrides visible in the preview and aligned button corners with the reference control.
+- Aligned the initial control text size with the reference button.
+- Applied reference-inspired button dimensions, typography, family colours and primary styling.
+- Added provisional starting tokens, theme and button source, a preview, and proposed runtime effect cases. Qt validation remains open.
+- Added the initial architecture with C1–C3 diagrams, runtime and quality scenarios, architecture decisions and coding guidelines for the Qt Quick component library.
+- Defined runtime updates for public effect parameters and their verification in the gallery.
