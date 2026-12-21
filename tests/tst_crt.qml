@@ -69,6 +69,8 @@ TestCase {
         settings.crtScanlinesEnabled = false
         settings.crtRollingBandEnabled = false
         settings.persistenceEnabled = true
+        settings.persistenceStrength = 1
+        surface.persistenceScale = 1
         settings.glowEnabled = false
     }
 
@@ -122,6 +124,24 @@ TestCase {
         settings.reducedMotion = true
         verify(surface.phosphorLayer.item !== null)
         settings.persistenceEnabled = false
+        tryCompare(surface.phosphorLayer, "item", null)
+    }
+
+    function test_afterglow_strength_scales_lifetime_and_brightness() {
+        theme.family = "green"
+        settings.crtEnabled = true
+        if (!hasShaders())
+            return
+
+        tryVerify(() => surface.phosphorLayer.item !== null)
+        const full = surface.persistence
+        settings.persistenceStrength = 0.5
+        fuzzyCompare(surface.persistence, full * full, 0.0001)
+        compare(surface.phosphorLayer.item.intensity, 0.5)
+        surface.persistenceScale = 0.5
+        compare(surface.phosphorLayer.item.intensity, 0.25)
+        settings.persistenceStrength = 0
+        compare(surface.persistence, 0)
         tryCompare(surface.phosphorLayer, "item", null)
     }
 

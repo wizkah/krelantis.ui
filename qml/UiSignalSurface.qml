@@ -12,6 +12,8 @@ Item {
     property color backgroundColor: "transparent"
     property var persistenceKey
     property Item persistenceSource: null
+    // Scales the shared afterglow strength for content that needs less or more of it.
+    property real persistenceScale: 1
 
     readonly property EffectSettings settings: theme.effects
     readonly property bool effectsAvailable: visible && enabled && width > 2 && height > 2
@@ -29,7 +31,11 @@ Item {
     readonly property real scan: crtAvailable ? settings.crtAmount(theme.family, "scan") : 0
     readonly property real roll: crtAvailable ? settings.crtAmount(theme.family, "roll") : 0
     readonly property real hsync: crtAvailable ? settings.crtAmount(theme.family, "hsync") : 0
-    readonly property real persistence: crtAvailable ? settings.crtAmount(theme.family, "persistence") : 0
+    readonly property real persistenceAmount: crtAvailable
+        ? Tokens.bounded(settings.persistenceStrength * persistenceScale, 0, 1.5) : 0
+    // Fraction of the trail retained per 60 Hz frame; the amount stretches or shortens its lifetime.
+    readonly property real persistence: persistenceAmount > 0
+        ? Math.pow(settings.crtAmount(theme.family, "persistence"), 1 / persistenceAmount) : 0
     readonly property real raster: crtAvailable ? settings.crtAmount(theme.family, "raster") : 0
     readonly property real beam: crtAvailable ? settings.crtAmount(theme.family, "beam") : 0
     readonly property real mask: crtAvailable ? settings.crtAmount(theme.family, "mask") : 0
@@ -123,6 +129,7 @@ Item {
         sourceComponent: PhosphorTrail {
             target: surface.persistenceSource ?? contentItems
             decay: surface.persistence
+            intensity: Math.min(1, surface.persistenceAmount)
             updating: surface.phosphorTimer.running
         }
     }

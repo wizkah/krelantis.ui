@@ -70,6 +70,8 @@ Lines for up to three series over `capacity` samples, newest at the right. Furth
 
 Assign a new `series` array to update the chart; changing an array in place is not observed.
 
+With `sampleInterval` set, each new array counts as one new sample and the traces glide to their new position over that interval. The cursor and reduced motion hold them still. `persistenceScale` (default 0.3) sets the chart's share of the phosphor afterglow.
+
 Series are told apart by dash pattern and lightness. Hovering shows a cursor whose values replace the current ones in the legend. With keyboard focus, Left and Right move the cursor and Escape removes it. The accessible description lists the values under the cursor, or the newest ones.
 
 ## Limits

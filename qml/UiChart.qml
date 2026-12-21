@@ -21,6 +21,8 @@ FocusScope {
     property string title: qsTr("Chart")
     // Samples back from the newest one; -1 hides the cursor.
     property int cursorAge: -1
+    // Share of the afterglow strength. A scrolling trace looks doubled at full strength.
+    property real persistenceScale: 0.3
 
     readonly property int slots: Math.max(2, capacity)
     readonly property int seriesCount: Math.min(3, series?.length ?? 0)
@@ -31,6 +33,13 @@ FocusScope {
         return longest
     }
     readonly property bool cursorShown: !compact && cursorAge >= 0 && sampleCount > 0
+
+    // Between two samples the traces glide left instead of jumping. The cursor holds them still.
+    readonly property bool scrolling: sampleInterval > 0 && visible && !cursorShown
+        && !(theme.effects?.reducedMotion ?? false)
+    // Samples the traces still have to travel to their resting position.
+    property real lag: 0
+    readonly property real step: plotWidth / (slots - 1)
 
     readonly property real plotLeft: compact ? 4 : 36
     readonly property real plotTop: compact ? 4 : legend.height + 14
@@ -108,6 +117,32 @@ FocusScope {
         cursorAge = Math.max(0, Math.min(sampleCount - 1, cursorAge < 0 ? 0 : cursorAge + older))
     }
 
+    // Every new series array counts as one new sample. A late or early host is evened out
+    // because the remaining distance carries over into the next interval.
+    onSeriesChanged: {
+        if (!scrolling)
+            return
+        const distance = Math.min(2, lag + 1)
+        glide.stop()
+        lag = distance
+        glide.from = distance
+        glide.start()
+    }
+    onScrollingChanged: {
+        if (!scrolling) {
+            glide.stop()
+            lag = 0
+        }
+    }
+
+    NumberAnimation {
+        id: glide
+        target: chart
+        property: "lag"
+        to: 0
+        duration: Math.max(1, chart.sampleInterval * 1000)
+    }
+
     Keys.onLeftPressed: moveCursor(1)
     Keys.onRightPressed: moveCursor(-1)
     Keys.onEscapePressed: event => {
@@ -120,6 +155,7 @@ FocusScope {
         anchors.fill: parent
         theme: chart.theme
         persistenceKey: chart.series
+        persistenceScale: chart.persistenceScale
 
         // Horizontal grid and value axis.
         Repeater {
@@ -177,43 +213,55 @@ FocusScope {
             }
         }
 
-        Shape {
-            id: traces
-            x: -1
-            y: -1
-            width: chart.width
-            height: chart.height
-            preferredRendererType: Shape.CurveRenderer
+        // Cuts off the sample that is still gliding in. While scrolling, the left edge starts one
+        // step in, where the trace stays filled after the oldest sample has been dropped.
+        Item {
+            id: viewport
+            readonly property real inset: chart.sampleInterval > 0 && chart.sampleCount >= chart.slots ? chart.step : 0
+            x: chart.plotLeft - 1 + inset
+            y: chart.plotTop - 4
+            width: chart.plotWidth - inset
+            height: chart.plotHeight + 6
+            clip: true
 
-            readonly property var first: chart.runs(0)
+            Shape {
+                id: traces
+                x: -viewport.x - 1 + chart.lag * chart.step
+                y: -viewport.y - 1
+                width: chart.width
+                height: chart.height
+                preferredRendererType: Shape.CurveRenderer
 
-            ShapePath {
-                strokeColor: "transparent"
-                fillColor: Qt.alpha(chart.theme.signalBars, 0.16)
-                PathMultiline { paths: chart.areaUnder(traces.first) }
-            }
-            ShapePath {
-                strokeColor: chart.seriesColors[2]
-                strokeWidth: 1.4
-                strokeStyle: ShapePath.DashLine
-                dashPattern: chart.seriesDashes[2]
-                fillColor: "transparent"
-                PathMultiline { paths: chart.runs(2) }
-            }
-            ShapePath {
-                strokeColor: chart.seriesColors[1]
-                strokeWidth: 1.4
-                strokeStyle: ShapePath.DashLine
-                dashPattern: chart.seriesDashes[1]
-                fillColor: "transparent"
-                PathMultiline { paths: chart.runs(1) }
-            }
-            ShapePath {
-                strokeColor: chart.enabled ? chart.seriesColors[0] : chart.theme.disabledText
-                strokeWidth: 1.8
-                joinStyle: ShapePath.RoundJoin
-                fillColor: "transparent"
-                PathMultiline { paths: traces.first }
+                readonly property var first: chart.runs(0)
+
+                ShapePath {
+                    strokeColor: "transparent"
+                    fillColor: Qt.alpha(chart.theme.signalBars, 0.16)
+                    PathMultiline { paths: chart.areaUnder(traces.first) }
+                }
+                ShapePath {
+                    strokeColor: chart.seriesColors[2]
+                    strokeWidth: 1.4
+                    strokeStyle: ShapePath.DashLine
+                    dashPattern: chart.seriesDashes[2]
+                    fillColor: "transparent"
+                    PathMultiline { paths: chart.runs(2) }
+                }
+                ShapePath {
+                    strokeColor: chart.seriesColors[1]
+                    strokeWidth: 1.4
+                    strokeStyle: ShapePath.DashLine
+                    dashPattern: chart.seriesDashes[1]
+                    fillColor: "transparent"
+                    PathMultiline { paths: chart.runs(1) }
+                }
+                ShapePath {
+                    strokeColor: chart.enabled ? chart.seriesColors[0] : chart.theme.disabledText
+                    strokeWidth: 1.8
+                    joinStyle: ShapePath.RoundJoin
+                    fillColor: "transparent"
+                    PathMultiline { paths: traces.first }
+                }
             }
         }
 
@@ -224,8 +272,13 @@ FocusScope {
             Rectangle {
                 required property int index
                 readonly property real value: chart.valueAt(index, 0)
+                // Height of the trace where it currently leaves the right edge.
+                readonly property real edge: {
+                    const before = chart.valueAt(index, 1)
+                    return Number.isFinite(before) ? value + (before - value) * Math.min(1, chart.lag) : value
+                }
                 x: chart.xAt(0) - width / 2 - 1
-                y: chart.yAt(value) - height / 2 - 1
+                y: chart.yAt(edge) - height / 2 - 1
                 width: 5
                 height: 5
                 rotation: 45

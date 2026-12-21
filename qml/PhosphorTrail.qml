@@ -6,6 +6,7 @@ Item {
 
     required property Item target
     required property real decay
+    property real intensity: 1
     property bool updating: false
 
     onUpdatingChanged: {
@@ -42,7 +43,7 @@ Item {
         hideSource: true
         recursive: true
         live: trail.updating
-        opacity: 0.75
+        opacity: 0.75 * trail.intensity
     }
 
     FrameAnimation {

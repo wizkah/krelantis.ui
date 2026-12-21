@@ -10,6 +10,7 @@ Item {
     required property Theme theme
     default property alias content: surface.content
     property alias persistenceKey: surface.persistenceKey
+    property alias persistenceScale: surface.persistenceScale
     readonly property real bracket: Math.min(10, width / 4, height / 4)
 
     Rectangle {

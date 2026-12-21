@@ -156,6 +156,18 @@ TestCase {
         tryCompare(chart, "cursorAge", -1)
     }
 
+    function test_chart_glides_between_samples() {
+        const series = chart.series
+        tryCompare(chart, "lag", 0, 5000)
+        chart.series = [{ name: "Signal", values: [10, 20, 30, 40] }]
+        verify(chart.lag > 0.5)
+        chart.forceActiveFocus()
+        keyClick(Qt.Key_Left)
+        compare(chart.lag, 0)
+        chart.series = series
+        compare(chart.lag, 0)
+    }
+
     function test_compact_chart_has_no_cursor() {
         chart.compact = true
         chart.forceActiveFocus()

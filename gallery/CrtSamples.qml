@@ -204,7 +204,9 @@ ColumnLayout {
                 Repeater {
                     model: [
                         { label: qsTr("CRT strength"), setting: "crtStrength", maximum: 1.5 },
-                        { label: qsTr("Panel amount"), setting: "panelCrtShare", maximum: 2 }
+                        { label: qsTr("Panel amount"), setting: "panelCrtShare", maximum: 2 },
+                        { label: qsTr("Afterglow amount"), setting: "persistenceStrength", maximum: 1.5,
+                          effect: "persistence" }
                     ]
 
                     delegate: RowLayout {
@@ -213,9 +215,11 @@ ColumnLayout {
                         required property var modelData
                         Layout.fillWidth: true
                         spacing: 8
+                        enabled: !modelData.effect
+                                 || samples.settings.supportsCrtEffect(samples.theme.family, modelData.effect)
 
                         Text {
-                            Layout.preferredWidth: 92
+                            Layout.preferredWidth: 120
                             color: samples.theme.text
                             font.family: samples.theme.fontFamily
                             font.pixelSize: samples.theme.fontSize

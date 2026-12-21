@@ -73,6 +73,7 @@ QtObject {
     property bool crtFlickerEnabled: true
     property bool hsyncEnabled: true
     property bool persistenceEnabled: true
+    property real persistenceStrength: 1
     property bool rasterBuildEnabled: true
     property bool scanBeamEnabled: true
     property bool shadowMaskEnabled: true

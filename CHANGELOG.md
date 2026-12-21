@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Made the Green phosphor afterglow adjustable with `persistenceStrength` and a Gallery slider, and reduced it on `UiChart`, where it made the scrolling trace look jerky.
+- Made `UiChart` glide between samples instead of jumping when `sampleInterval` is set.
 - Added measurement instruments: `UiVuMeter`, `UiCompass`, `UiChart`, `UiReadout` and `UiSegmentMeter`, with a Gallery page and tests.
 - Licensed under the MIT License. The module package includes the license and third-party notices.
 - Added a build workflow that tests and packages the module on Windows, Linux and macOS (Apple Silicon).
