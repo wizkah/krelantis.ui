@@ -6,7 +6,7 @@
 
 ## Context
 
-The theme and first control consist of QML and a JavaScript token catalogue. The Gallery and independent hosts need the same import and resources. The build and release toolchain questions are recorded in [ADR 002](002-qt-build-and-rust-integration.md).
+The theme and first control consist of QML and a JavaScript token catalogue. The Gallery and independent hosts need the same import and resources. The build and release toolchain is recorded in [ADR 002](002-qt-build-and-rust-integration.md).
 
 ## Decision
 
@@ -18,4 +18,4 @@ Build the Gallery as a separate executable. Stage its matching Qt runtime using 
 
 - Consumers add the installed import root to their engine and deploy the module with a matching Qt runtime.
 - The Gallery and independent test host use the same public import. The initial package exported `Theme` and `UiButton`.
-- This package establishes a Windows development configuration. Release licensing and macOS and Linux packaging remain open.
+- This package establishes a Windows development configuration. Release licensing and the macOS and Linux packages are covered by [ADR 002](002-qt-build-and-rust-integration.md).
