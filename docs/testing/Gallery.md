@@ -610,3 +610,20 @@ memory after returning to Off, so driver reclamation and peak memory
 remain unverified. The thirty-second observation covers Cinematic
 Light. Longer workloads, other families, other scales and platforms,
 and transition latency remain outside this acceptance run.
+
+## Measurement instruments
+
+![Instruments page in the amber family](reference/instruments-amber-windows-d3d11.png)
+
+Verified on Windows 11 x64 with Qt 6.8.3 and MSVC 2022 at 1×. The build and
+`all_qmllint` complete, the separate host passes with Direct3D and the software
+renderer (157 checks), and the Gallery page tests pass with both. Covered are
+value clamping and the warning range, the needle and held peak with Reduced
+Motion, heading normalisation, gaps in chart series, and the chart cursor by
+keyboard and pointer. The page was looked at in the amber and blue Cinematic
+profiles, with effects off and with the software renderer. The Gallery minimum
+height grew to 720 pixels.
+
+In the amber family the CRT scan lines reduce the legibility of the small axis
+labels; contrast was not measured. The animated needle, frame time at high
+update rates, screen readers, other scales, macOS and Linux were not checked.

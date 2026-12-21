@@ -5,7 +5,7 @@ qt_add_qml_module(krelantis-ui-gallery
         Main.qml ThemeSample.qml TextFieldSamples.qml SelectionSamples.qml
         SwitchSamples.qml NavigationSamples.qml ListSamples.qml PanelSamples.qml DialogSamples.qml
         StatusSamples.qml LedSamples.qml MenuSamples.qml ToolTipSamples.qml IconSamples.qml HotkeySamples.qml KeyValueSamples.qml SliderSamples.qml ProgressSamples.qml EffectSamples.qml GridSamples.qml
-        EffectsPage.qml LightingSamples.qml CharacterSamples.qml CrtSamples.qml
+        EffectsPage.qml LightingSamples.qml CharacterSamples.qml CrtSamples.qml InstrumentSamples.qml
 )
 target_link_libraries(krelantis-ui-gallery PRIVATE Qt6::Quick)
 add_dependencies(krelantis-ui-gallery krelantis_ui)

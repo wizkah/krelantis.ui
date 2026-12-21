@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added measurement instruments: `UiVuMeter`, `UiCompass`, `UiChart`, `UiReadout` and `UiSegmentMeter`, with a Gallery page and tests.
 - Licensed under the MIT License. The module package includes the license and third-party notices.
 - Added a build workflow that tests and packages the module on Windows, Linux and macOS (Apple Silicon).
 - Added `UiIcon`, with a generated colour-family fallback and an unavailable state, and `UiHotkeyField`, which records a key combination, with Gallery samples and tests.

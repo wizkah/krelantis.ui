@@ -95,7 +95,8 @@ TestCase {
             named("Signal surface"),
             named("Presence markers"),
             named("Context menu"),
-            named("Tooltips")
+            named("Tooltips"),
+            named("Measurement instruments")
         ]
         const navigation = named("Components")
         compare(navigation.count, controls.length)

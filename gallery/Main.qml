@@ -5,9 +5,9 @@ import krelantis.ui 1.0 as Ui
 
 Window {
     width: 980
-    height: 720
+    height: 760
     minimumWidth: 840
-    minimumHeight: 680
+    minimumHeight: 720
     visible: true
     title: qsTr("krelantis::ui Gallery")
     color: base.background
@@ -144,7 +144,8 @@ Window {
                         { label: qsTr("Effects"), subtitle: qsTr("Grid, panel and dialog materials") },
                         { label: qsTr("Presence"), subtitle: qsTr("Compact state markers") },
                         { label: qsTr("Menu"), subtitle: qsTr("Context menus") },
-                        { label: qsTr("Tooltip"), subtitle: qsTr("Hints on hover") }
+                        { label: qsTr("Tooltip"), subtitle: qsTr("Hints on hover") },
+                        { label: qsTr("Instruments"), subtitle: qsTr("Gauges, compass, chart and readouts") }
                     ]
                 }
 
@@ -358,6 +359,13 @@ Window {
 
                 DemoPage {
                     ToolTipSamples {
+                        Layout.fillWidth: true
+                        theme: base
+                    }
+                }
+
+                DemoPage {
+                    InstrumentSamples {
                         Layout.fillWidth: true
                         theme: base
                     }

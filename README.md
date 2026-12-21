@@ -2,7 +2,7 @@
 
 ![Gallery page with panels, switches and sliders](docs/testing/reference/character-violet-settings-windows-d3d11.png)
 
-UI component library and design system for Krelantis applications built with Qt Quick. The Gallery has separate pages for buttons, text fields, selection, switches, navigation, lists, panels, dialogs, status indicators, key-value pairs, sliders, progress bars and shared effects. Pick one of six colour families, including Neutral, in the sidebar to apply it to every page.
+UI component library and design system for Krelantis applications built with Qt Quick. The Gallery has separate pages for buttons, text fields, selection, switches, navigation, lists, panels, dialogs, status indicators, key-value pairs, sliders, progress bars, measurement instruments and shared effects. Pick one of six colour families, including Neutral, in the sidebar to apply it to every page.
 
 **Status:** early development (0.1.0). The API may change between versions.
 The module builds and passes its tests with Qt 6.8.3 on Windows x64 (MSVC 2022),
@@ -93,6 +93,9 @@ keeps a label and its live value together in stacked and inline layouts.
 `UiSlider` selects a value within a range. `UiProgressBar` displays
 determinate progress and slows the indeterminate sweep in reduced-motion mode.
 [Slider and progress API and usage](docs/design/Slider-and-progress.md)
+
+`UiVuMeter`, `UiCompass`, `UiChart`, `UiReadout` and `UiSegmentMeter` display
+measured values. [Instrument API and usage](docs/design/Instruments.md)
 
 Share an `EffectSettings` instance across themes to apply the host's effect
 profile and Reduced Motion preference. [Effect settings and materials](docs/design/Effects.md)

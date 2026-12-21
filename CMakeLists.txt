@@ -61,6 +61,15 @@ set_source_files_properties(qml/UiMenuSeparator.qml PROPERTIES QT_RESOURCE_ALIAS
 set_source_files_properties(qml/UiToolTip.qml PROPERTIES QT_RESOURCE_ALIAS UiToolTip.qml)
 set_source_files_properties(qml/UiIcon.qml PROPERTIES QT_RESOURCE_ALIAS UiIcon.qml)
 set_source_files_properties(qml/UiHotkeyField.qml PROPERTIES QT_RESOURCE_ALIAS UiHotkeyField.qml)
+set_source_files_properties(qml/UiSegmentMeter.qml PROPERTIES QT_RESOURCE_ALIAS UiSegmentMeter.qml)
+set_source_files_properties(qml/UiReadout.qml PROPERTIES QT_RESOURCE_ALIAS UiReadout.qml)
+set_source_files_properties(qml/UiVuMeter.qml PROPERTIES QT_RESOURCE_ALIAS UiVuMeter.qml)
+set_source_files_properties(qml/UiCompass.qml PROPERTIES QT_RESOURCE_ALIAS UiCompass.qml)
+set_source_files_properties(qml/UiChart.qml PROPERTIES QT_RESOURCE_ALIAS UiChart.qml)
+set_source_files_properties(qml/InstrumentFrame.qml PROPERTIES
+    QT_RESOURCE_ALIAS InstrumentFrame.qml
+    QT_QML_INTERNAL_TYPE TRUE
+)
 set_source_files_properties(qml/PanelFrame.qml PROPERTIES
     QT_RESOURCE_ALIAS PanelFrame.qml
     QT_QML_INTERNAL_TYPE TRUE
@@ -92,6 +101,7 @@ qt_add_qml_module(krelantis_ui
         qml/UiListView.qml qml/UiPanel.qml qml/UiDialog.qml qml/UiTitle.qml
         qml/UiStatusIndicator.qml qml/UiKeyValue.qml qml/UiSlider.qml qml/UiProgressBar.qml
         qml/UiStatusLed.qml qml/UiMenu.qml qml/UiMenuItem.qml qml/UiMenuSeparator.qml qml/UiToolTip.qml qml/UiIcon.qml qml/UiHotkeyField.qml
+        qml/UiSegmentMeter.qml qml/UiReadout.qml qml/UiVuMeter.qml qml/UiCompass.qml qml/UiChart.qml qml/InstrumentFrame.qml
         qml/FocusRing.qml qml/PanelFrame.qml qml/PanelMaterial.qml qml/BackdropRefraction.qml qml/GridLayer.qml
         qml/SceneBloom.qml qml/EmissiveText.qml qml/PhosphorTrail.qml qml/PanelCrt.qml
         qml/CrtPhase.qml qml/CrtTimeline.qml
