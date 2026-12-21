@@ -39,6 +39,7 @@ Loader {
             readonly property vector3d lineParameters: Qt.vector3d(grid.spacing, grid.minorOpacity, grid.majorOpacity)
             readonly property real majorEvery: grid.majorEvery
             readonly property color tint: grid.tint
+            vertexShader: "shaders/effect.vert.qsb"
             fragmentShader: "shaders/grid.frag.qsb"
         }
     }

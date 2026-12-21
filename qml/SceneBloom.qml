@@ -40,6 +40,7 @@ Item {
         readonly property color tint: bloom.tint
         readonly property real tintMix: 0
         readonly property real hardness: 0
+        vertexShader: "shaders/effect.vert.qsb"
         fragmentShader: "shaders/bloom-blur.frag.qsb"
     }
 
@@ -62,6 +63,7 @@ Item {
         readonly property color tint: bloom.tint
         readonly property real tintMix: bloom.tintMix
         readonly property real hardness: bloom.hardness
+        vertexShader: "shaders/effect.vert.qsb"
         fragmentShader: "shaders/bloom-blur.frag.qsb"
     }
 
@@ -76,6 +78,7 @@ Item {
             readonly property real gain: bloom.streak * bloom.intensity * 2
             readonly property color tint: bloom.tint
             readonly property real tintMix: bloom.streakSoftness > 0 ? Math.max(0.65, bloom.tintMix) : bloom.tintMix
+            vertexShader: "shaders/effect.vert.qsb"
             fragmentShader: "shaders/bloom-streak.frag.qsb"
         }
     }

@@ -110,9 +110,15 @@ qt_add_qml_module(krelantis_ui
 target_link_libraries(krelantis_ui PRIVATE Qt6::Quick)
 qt_add_shaders(krelantis_ui ui_shaders
     PREFIX "/qt/qml/krelantis/ui"
-    FILES shaders/panel-signal.frag shaders/panel-depth.frag shaders/panel-glow.frag shaders/dialog-refraction.frag shaders/grid.frag
-        shaders/ambient.frag shaders/bloom-blur.frag shaders/bloom-streak.frag shaders/signal-distortion.frag
-        shaders/phosphor-trail.frag shaders/panel-crt.frag
+    FILES shaders/panel-signal.frag shaders/panel-depth.frag shaders/panel-glow.frag shaders/dialog-refraction.frag
+        shaders/ambient.frag shaders/signal-distortion.frag shaders/phosphor-trail.frag
+)
+# These need GLSL ES 3.00 on WebGL 2, together with their own vertex stage (ADR 016).
+qt_add_shaders(krelantis_ui ui_es3_shaders
+    PREFIX "/qt/qml/krelantis/ui"
+    BATCHABLE
+    GLSL "100es,300es,120,150"
+    FILES shaders/effect.vert shaders/grid.frag shaders/bloom-blur.frag shaders/bloom-streak.frag shaders/panel-crt.frag
 )
 
 set(module_destination qml/krelantis/ui)

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed the grid, panel CRT, bloom and streak effects on WebGL 2 (Qt for WebAssembly), where their shaders did not compile.
 - Made the Green phosphor afterglow adjustable with `persistenceStrength` and a Gallery slider, and reduced it on `UiChart`, where it made the scrolling trace look jerky.
 - Made `UiChart` glide between samples instead of jumping when `sampleInterval` is set.
 - Added measurement instruments: `UiVuMeter`, `UiCompass`, `UiChart`, `UiReadout` and `UiSegmentMeter`, with a Gallery page and tests.

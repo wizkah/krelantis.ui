@@ -49,6 +49,7 @@ Loader {
         readonly property real grainSize: Tokens.crtValue(coating.theme.family, "grainSize") || 1.5
         readonly property color tint: coating.theme.accent
 
+        vertexShader: "shaders/effect.vert.qsb"
         fragmentShader: "shaders/panel-crt.frag.qsb"
 
         CrtPhase {
