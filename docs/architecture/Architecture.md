@@ -112,7 +112,7 @@ Use QML bindings and Qt signals for local visual state and events. Use Reactive 
 
 ## Deployment and public contract
 
-Start with a separately consumable Qt 6 module built by CMake. Cargo builds and checks any independent Rust code. Compile shaders at build time with Qt Shader Tools. Verify an independent host's use of the built module and its resources, then verify the packaged host on the platforms claimed for release. See [ADR 002](adr/002-qt-build-and-rust-integration.md) for the open toolchain, bridge and distribution decisions.
+Start with a separately consumable Qt 6 module built by CMake. Cargo builds and checks any independent Rust code. Compile shaders at build time with Qt Shader Tools. Verify an independent host's use of the built module and its resources, then verify the packaged host on the platforms claimed for release. [ADR 002](adr/002-qt-build-and-rust-integration.md) records the toolchain and distribution decisions and the proposed Rust integration.
 
 The public contract covers exported QML types, their properties, signals and semantics, and documented theme keys. Document supported states, input and accessibility behaviour, effects and fallback for each component. Keep rendering resources and implementation types internal. Tag releases and explain any breaking changes with migration guidance.
 
@@ -131,7 +131,7 @@ Use Qt Quick interaction tests and controlled visual baselines for representativ
 
 ## Open decisions and risks
 
-- **Qt packaging and platform support.** Pin the Qt toolchain and accept a deployment model after the independent host works with the packaged module. See [ADR 002](adr/002-qt-build-and-rust-integration.md).
+- **Platform support.** The module is built, tested and packaged for Windows, Linux and macOS as recorded in [ADR 002](adr/002-qt-build-and-rust-integration.md). The Gallery and the visual appearance still need verification on Linux and macOS, and the macOS library is not signed or notarised.
 - **Rendering cost and fallback.** The effect set and profile budgets depend on measurements on target hardware. Keep optional rendering behind the policy and shared rendering boundary so controls remain usable if an effect is omitted.
 - **Rust bridge and optional avatar extension.** Validate conversion, object lifetime and UI-thread handoff on the first feature that needs the bridge. Choose the 3D assets, renderer and distribution rights before shipping the extension.
 
