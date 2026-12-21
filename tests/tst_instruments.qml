@@ -113,6 +113,13 @@ TestCase {
         compare(compass.wind, data.wind)
     }
 
+    function test_compass_takes_wind_names_from_the_host() {
+        compass.windNames = ["N", "NO", "O", "SO", "S", "SW", "W", "NW"]
+        compass.heading = 90
+        compare(compass.wind, "O")
+        compass.windNames = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+    }
+
     function test_compass_describes_the_target() {
         verify(consumerTest.accessibleMetadata(compass).description.indexOf("target") < 0)
         compass.bearing = 45

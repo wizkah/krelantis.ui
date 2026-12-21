@@ -13,8 +13,9 @@ Item {
 
     readonly property real degrees: normalized(heading)
     readonly property bool hasBearing: Number.isFinite(bearing)
-    readonly property var winds: [qsTr("N"), qsTr("NE"), qsTr("E"), qsTr("SE"), qsTr("S"), qsTr("SW"), qsTr("W"), qsTr("NW")]
-    readonly property string wind: winds[Math.round(degrees / 45) % 8]
+    // Eight wind names clockwise from north; hosts set them in their own language.
+    property var windNames: [qsTr("N"), qsTr("NE"), qsTr("E"), qsTr("SE"), qsTr("S"), qsTr("SW"), qsTr("W"), qsTr("NW")]
+    readonly property string wind: windNames[Math.round(degrees / 45) % 8]
     readonly property string headingText: threeDigits(degrees)
 
     readonly property real centre: Math.min(width, height) / 2
@@ -148,7 +149,7 @@ Item {
                         // Letters stay upright while the ring turns.
                         rotation: -rose.rotation
                         visible: compass.radius > 50
-                        text: compass.winds[index * 2]
+                        text: compass.windNames[index * 2]
                         color: index === 0 ? compass.theme.readoutText : compass.theme.textSecondary
                         font.family: compass.theme.displayFontFamily
                         font.pixelSize: compass.theme.fontSize + (index === 0 ? 3 : 1)

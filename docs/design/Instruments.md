@@ -50,6 +50,7 @@ A heading-up compass: the ring turns under a fixed index and the middle shows th
 |---|---|
 | `heading` | Degrees, 0 north and 90 east; any finite value is normalised |
 | `bearing` | Optional target direction in degrees, shown as a hollow diamond on the ring. `NaN` (default) hides it |
+| `windNames` | Eight names clockwise from north, used on the ring and in the middle; English by default |
 
 North is a filled triangle. The ring turns the short way round, or immediately with `reducedMotion`.
 
