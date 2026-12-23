@@ -60,6 +60,10 @@ Item {
 Boolean setting with the keyboard, mouse or by dragging the thumb. Both use a
 required `Theme` instance. [Selection and switch API and usage](docs/design/Selection.md)
 
+`UiWaveform` draws a live waveform from samples between -1 and 1, and
+`UiSpectrum` draws one bar for each value between 0 and 1. Both require a
+`Theme` instance and a `label`.
+
 `UiToggleButton` is a button that stays on or off, for a single mode that
 stands on its own in a toolbar or over content. It has the `checked` property
 and `toggled` signal of a Qt Quick button and requires a `Theme` instance.

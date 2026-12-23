@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added `UiWaveform` and `UiSpectrum`, live signal displays, with Gallery samples and tests.
 - Added `UiToggleButton`, a button that stays on or off and shows its state with a track and thumb, with a Gallery sample and tests.
 - Fixed the grid, panel CRT, bloom and streak effects on WebGL 2 (Qt for WebAssembly), where their shaders did not compile.
 - Made the Green phosphor afterglow adjustable with `persistenceStrength` and a Gallery slider, and reduced it on `UiChart`, where it made the scrolling trace look jerky.

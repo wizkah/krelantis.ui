@@ -86,6 +86,22 @@ Ui.UiPanel {
             ]
         }
 
+        Ui.UiWaveform {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 120
+            theme: samples.theme
+            label: qsTr("Waveform")
+            samples: samples.signalHistory.map((value, i) => (value / 100) * Math.sin(i * 0.9))
+        }
+
+        Ui.UiSpectrum {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 100
+            theme: samples.theme
+            label: qsTr("Spectrum")
+            values: samples.loadHistory.slice(-32).map(value => value / 100)
+        }
+
         RowLayout {
             Layout.fillWidth: true
             spacing: 3 * samples.theme.spacing
