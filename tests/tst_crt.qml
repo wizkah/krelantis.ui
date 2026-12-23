@@ -117,8 +117,8 @@ TestCase {
         verify(surface.phosphorTimer.running)
         verify(waitForRendering(scene))
         const trailingFrame = captureScene()
-        verify(surfacePixel(trailingFrame, 99, 38) !== dark)
-        verify(surfacePixel(trailingFrame, 34, 38) !== dark)
+        verify(!Qt.colorEqual(surfacePixel(trailingFrame, 99, 38), dark))
+        verify(!Qt.colorEqual(surfacePixel(trailingFrame, 34, 38), dark))
         tryCompare(surface.phosphorTimer, "running", false)
         compare(pixelInSurface(34, 38), dark)
         settings.reducedMotion = true

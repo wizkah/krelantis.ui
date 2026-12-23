@@ -10,6 +10,8 @@ Item {
     required property string label
     // Values from 0 to 1; the host replaces the whole array.
     property var values: []
+    // Afterglow relative to the colour family: 1 is its own, larger values make longer trails.
+    property real persistenceScale: 1
     property real gap: 2
 
     readonly property int count: values?.length ?? 0
@@ -26,7 +28,7 @@ Item {
         anchors.fill: parent
         theme: spectrum.theme
         persistenceKey: spectrum.values
-        persistenceScale: 0.3
+        persistenceScale: spectrum.persistenceScale
 
         Repeater {
             model: spectrum.count

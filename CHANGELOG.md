@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed the phosphor afterglow, which never appeared in multisampled windows.
+- Allowed longer phosphor afterglow (`persistenceScale` up to 6 on signal surfaces, also exposed on `UiVuMeter`, `UiWaveform` and `UiSpectrum`) and let long trails fade out completely.
 - Added `UiWaveform` and `UiSpectrum`, live signal displays, with Gallery samples and tests.
 - Added `UiToggleButton`, a button that stays on or off and shows its state with a track and thumb, with a Gallery sample and tests.
 - Fixed the grid, panel CRT, bloom and streak effects on WebGL 2 (Qt for WebAssembly), where their shaders did not compile.

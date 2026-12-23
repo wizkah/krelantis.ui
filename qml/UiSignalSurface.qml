@@ -32,7 +32,7 @@ Item {
     readonly property real roll: crtAvailable ? settings.crtAmount(theme.family, "roll") : 0
     readonly property real hsync: crtAvailable ? settings.crtAmount(theme.family, "hsync") : 0
     readonly property real persistenceAmount: crtAvailable
-        ? Tokens.bounded(settings.persistenceStrength * persistenceScale, 0, 1.5) : 0
+        ? Tokens.bounded(settings.persistenceStrength * persistenceScale, 0, 6) : 0
     // Fraction of the trail retained per 60 Hz frame; the amount stretches or shortens its lifetime.
     readonly property real persistence: persistenceAmount > 0
         ? Math.pow(settings.crtAmount(theme.family, "persistence"), 1 / persistenceAmount) : 0

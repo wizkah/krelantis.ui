@@ -11,6 +11,8 @@ Item {
     required property string label
     // Values from -1 to 1, oldest first; the host replaces the whole array.
     property var samples: []
+    // Afterglow relative to the colour family: 1 is its own, larger values make longer trails.
+    property real persistenceScale: 1
 
     readonly property real mid: height / 2
     readonly property real reach: Math.max(0, height / 2 - 6)
@@ -50,7 +52,7 @@ Item {
         anchors.fill: parent
         theme: wave.theme
         persistenceKey: wave.samples
-        persistenceScale: 0.6
+        persistenceScale: wave.persistenceScale
 
         Repeater {
             model: Math.max(0, Math.floor(wave.width / 24))
