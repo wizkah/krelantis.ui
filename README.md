@@ -60,6 +60,10 @@ Item {
 Boolean setting with the keyboard, mouse or by dragging the thumb. Both use a
 required `Theme` instance. [Selection and switch API and usage](docs/design/Selection.md)
 
+`UiToggleButton` is a button that stays on or off, for a single mode that
+stands on its own in a toolbar or over content. It has the `checked` property
+and `toggled` signal of a Qt Quick button and requires a `Theme` instance.
+
 `UiTabBar` displays a single page selection as horizontal tabs or vertical
 side navigation. Bind the host's page content to its `currentIndex`.
 [Navigation API and usage](docs/design/UiTabBar.md)

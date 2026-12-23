@@ -45,6 +45,7 @@ set_source_files_properties(qml/UiButton.qml PROPERTIES QT_RESOURCE_ALIAS UiButt
 set_source_files_properties(qml/UiTextField.qml PROPERTIES QT_RESOURCE_ALIAS UiTextField.qml)
 set_source_files_properties(qml/UiSelect.qml PROPERTIES QT_RESOURCE_ALIAS UiSelect.qml)
 set_source_files_properties(qml/UiSwitch.qml PROPERTIES QT_RESOURCE_ALIAS UiSwitch.qml)
+set_source_files_properties(qml/UiToggleButton.qml PROPERTIES QT_RESOURCE_ALIAS UiToggleButton.qml)
 set_source_files_properties(qml/UiTabBar.qml PROPERTIES QT_RESOURCE_ALIAS UiTabBar.qml)
 set_source_files_properties(qml/UiListView.qml PROPERTIES QT_RESOURCE_ALIAS UiListView.qml)
 set_source_files_properties(qml/UiPanel.qml PROPERTIES QT_RESOURCE_ALIAS UiPanel.qml)
@@ -97,7 +98,7 @@ qt_add_qml_module(krelantis_ui
     QML_FILES
         qml/Theme.qml qml/EffectSettings.qml qml/UiGrid.qml qml/UiSceneEffects.qml qml/UiSignalSurface.qml
         qml/UiButton.qml qml/UiTextField.qml
-        qml/UiSelect.qml qml/UiSwitch.qml qml/UiTabBar.qml
+        qml/UiSelect.qml qml/UiSwitch.qml qml/UiToggleButton.qml qml/UiTabBar.qml
         qml/UiListView.qml qml/UiPanel.qml qml/UiDialog.qml qml/UiTitle.qml
         qml/UiStatusIndicator.qml qml/UiKeyValue.qml qml/UiSlider.qml qml/UiProgressBar.qml
         qml/UiStatusLed.qml qml/UiMenu.qml qml/UiMenuItem.qml qml/UiMenuSeparator.qml qml/UiToolTip.qml qml/UiIcon.qml qml/UiHotkeyField.qml

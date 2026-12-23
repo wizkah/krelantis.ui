@@ -24,4 +24,15 @@ ColumnLayout {
         text: qsTr("Sync on metered networks")
         enabled: false
     }
+
+    Ui.UiToggleButton {
+        theme: samples.theme
+        text: qsTr("Focus mode")
+    }
+
+    Ui.UiToggleButton {
+        theme: samples.theme
+        text: qsTr("Pinned")
+        checked: true
+    }
 }
