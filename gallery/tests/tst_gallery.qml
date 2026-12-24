@@ -128,6 +128,15 @@ TestCase {
         tryVerify(() => fitsWindow(overrides.parent.parent))
     }
 
+    function test_symbol_samples_fit_and_respond() {
+        openPage(4)
+        const bottom = named("Bottom navigation")
+        tryVerify(() => fitsWindow(bottom))
+        mouseClick(bottom.itemAt(2))
+        compare(bottom.currentIndex, 2)
+        verify(named("Settings").width >= 44)
+    }
+
     function test_page_state_and_shared_family_data() {
         return [
             { tag: "green", family: "green" },

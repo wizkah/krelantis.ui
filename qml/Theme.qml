@@ -56,6 +56,8 @@ QtObject {
     readonly property real fontSize: value("fontSize")
     readonly property real spacing: value("spacing")
     readonly property real radius: value("radius")
+    // Smallest height of interactive controls. Zero keeps the compact desktop sizes; touch hosts use 44 or more.
+    readonly property real minimumTargetSize: value("minimumTargetSize")
     readonly property int motionDuration: value("motionDuration")
     readonly property int progressSweepDuration: {
         const requested = Math.round(value("progressSweepDuration"))

@@ -120,7 +120,7 @@ var defaults = {
     fontFamily: "Segoe UI",
     displayFontFamily: firstAvailableFont(["Rajdhani", "Eurostile Extended", "Bahnschrift", "Segoe UI"]),
     monoFontFamily: firstAvailableFont(["JetBrains Mono", "Cascadia Mono", "Consolas", "Courier New"]),
-    fontSize: 12, spacing: 8, radius: 2, motionDuration: 100, progressSweepDuration: 1400
+    fontSize: 12, spacing: 8, radius: 2, minimumTargetSize: 0, motionDuration: 100, progressSweepDuration: 1400
 }
 var families = {
     blue: {
@@ -182,6 +182,18 @@ var families = {
         listDivider: "#663D3078", listSelectedFill: "#E628204C",
         panelSurface: "#151F30", panelBorder: "#5946AD",
         signalBackground: "#17132D", signalBorder: "#3D3078", signalBars: "#7A63E8"
+    },
+    teal: {
+        accent: "#7FD7CC", focus: "#BFF0E8", readoutText: "#E0FFFA",
+        buttonText: "#BFF0E8", buttonPrimaryText: "#E0FFFA", buttonFill: "#0A2224",
+        buttonHover: "#1E5C5A", buttonPressed: "#143A3B", buttonBorder: "#2E8C86",
+        buttonPrimary: "#216863", buttonPrimaryHover: "#236A66",
+        switchCheckedFill: "#E62E8C86", switchCheckedThumb: "#E0FFFA", switchCheckedMark: "#BFF0E8",
+        tabFill: "#CC0A2224", tabHover: "#E6143A3B", tabHoverText: "#BFF0E8",
+        tabSelectedFill: "#1E5C5A", tabSelectedText: "#E0FFFA",
+        listDivider: "#661E5C5A", listSelectedFill: "#E6143A3B",
+        panelSurface: "#102A2D", panelBorder: "#2E8C86",
+        signalBackground: "#0A2224", signalBorder: "#1E5C5A", signalBars: "#46BDB0"
     },
     neutral: {
         accent: "#A1B8BB", focus: "#C5D5D8", readoutText: "#E2ECEE",

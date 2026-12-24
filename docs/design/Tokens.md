@@ -44,6 +44,7 @@ The executable catalogue defines provisional sRGB colours, including translucent
 | fontSize | 12 | Initial control text, real, px |
 | spacing | 8 | Control spacing, real, px |
 | radius | 2 | Control corner radius, real, px |
+| minimumTargetSize | 0 | Smallest height of interactive controls, real, px. Zero keeps the compact sizes. |
 | motionDuration | 100 | Short transition, integer, ms |
 | progressSweepDuration | 1400 | Indeterminate progress sweep, positive integer, ms. Nonpositive overrides use the default. |
 
@@ -53,6 +54,12 @@ and Courier New. Each role defaults to the first installed family in its
 list, or the last entry for platform font substitution. Applications can
 override either role with a font family name.
 
+The module ships no font files. A host that bundles its own fonts loads them
+with `QFontDatabase` or `FontLoader` and sets the roles in `application`. In a
+browser no system fonts are available, so a host built for WebAssembly has to
+do this to avoid Qt's fallback font. The defaults only consider families that
+are registered before the module is first loaded.
+
 Family | accent | focus
 ---|---|---
 blue | #7FA9FF | #BFD3FF
@@ -60,6 +67,7 @@ green | #86F0A8 | #C8FFD6
 amber | #F0C56F | #FFE2A8
 red | #F08A95 | #FFD1D6
 violet | #A998FF | #DDD6FF
+teal | #7FD7CC | #BFF0E8
 neutral | #A1B8BB | #C5D5D8
 
 Button roles use the same family's shades. `buttonText` uses shade
@@ -75,6 +83,9 @@ impulse are not yet implemented.
 The Neutral family uses the utility shades for the same component roles.
 Its primary hover fill is `#465F65`, yielding 5.66:1 with the default
 primary label.
+
+The Teal family has no effect character of its own. It uses the neutral bloom
+and adds no family-specific CRT or character effects.
 
 ## Selection
 
@@ -124,6 +135,12 @@ respectively. With the selected fill composited over `background`, the
 minimum ratios across the six families are 10.78:1 for `text`, 6.14:1 for
 `textSecondary` and 6.10:1 for the `accent` selection outline.
 
-The panel surface uses an opaque tint for each family. Across the six
+The panel surface uses an opaque tint for each family. Across the first six
 surfaces, heading text has a minimum 13.11:1 contrast ratio and secondary
 heading text has a minimum 7.46:1 ratio.
+
+Calculated on 24 December 2026 for the Teal family: focus against `surface`
+is 10.93:1. Button labels reach at least 6.16:1 on secondary and 5.97:1 on
+primary fills. Composited over `background` and `surface`, tab labels reach at
+least 7.26:1, row text 6.01:1 and the checked switch thumb 4.27:1 and bar
+3.62:1. Panel text reaches 12.74:1 and secondary panel text 7.25:1.

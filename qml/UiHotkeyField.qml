@@ -177,7 +177,7 @@ Controls.Control {
 
     background: Rectangle {
         implicitWidth: 200
-        implicitHeight: 34
+        implicitHeight: Math.max(34, field.theme.minimumTargetSize)
         radius: field.theme.radius
         color: field.enabled ? field.theme.fieldSurface : field.theme.disabledSurface
         border.width: 1

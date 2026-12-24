@@ -7,8 +7,10 @@ page content and binds it to the selected index.
 | Property | Behaviour |
 |---|---|
 | `theme` | Required `Theme` instance. |
-| `model` | Array of labels or objects with a `label` string and optional `enabled` Boolean. Replace the array to update the entries. |
+| `model` | Array of labels or objects with a `label` string and optional `enabled` Boolean, `symbol` name or `symbolPath`. Replace the array to update the entries. |
 | `orientation` | `Qt.Horizontal` by default. Use `Qt.Vertical` for side navigation. |
+| `display` | Placement of the symbols: `AbstractButton.TextBesideIcon` (default), `TextUnderIcon`, `IconOnly` or `TextOnly`. Give every entry a symbol when you use `TextUnderIcon`, so that all entries have the same height. |
+| `fill` | Lets horizontal entries share the available width. Entries keep their implicit width and scroll when they do not fit. Off by default. |
 | `currentIndex` | Zero-based selection. Use `setCurrentIndex(index)` for programmatic changes while keeping an existing binding. |
 | `Accessible.name` | Set a concise label for the navigation group. Qt exposes the group as a tab list and the entries as tabs with selected and disabled states. |
 

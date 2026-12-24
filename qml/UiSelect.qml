@@ -44,7 +44,7 @@ Controls.ComboBox {
 
     background: Rectangle {
         implicitWidth: 200
-        implicitHeight: 34
+        implicitHeight: Math.max(34, control.theme.minimumTargetSize)
         radius: control.theme.radius
         color: control.enabled ? control.theme.fieldSurface : control.theme.disabledSurface
         border.width: 1
@@ -67,7 +67,7 @@ Controls.ComboBox {
         required property var model
 
         width: ListView.view.width
-        implicitHeight: Math.max(30, implicitContentHeight + topPadding + bottomPadding)
+        implicitHeight: Math.max(30, control.theme.minimumTargetSize, implicitContentHeight + topPadding + bottomPadding)
         padding: control.theme.spacing
         text: option.model[control.textRole]
         font: control.font

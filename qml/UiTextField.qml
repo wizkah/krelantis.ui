@@ -58,7 +58,7 @@ Controls.TextField {
 
     background: Rectangle {
         implicitWidth: 200
-        implicitHeight: 34
+        implicitHeight: Math.max(34, control.theme.minimumTargetSize)
         radius: control.theme.radius
         color: control.enabled ? control.theme.fieldSurface : control.theme.disabledSurface
         border.width: 1

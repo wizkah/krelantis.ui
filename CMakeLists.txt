@@ -69,6 +69,15 @@ set_source_files_properties(qml/UiCompass.qml PROPERTIES QT_RESOURCE_ALIAS UiCom
 set_source_files_properties(qml/UiWaveform.qml PROPERTIES QT_RESOURCE_ALIAS UiWaveform.qml)
 set_source_files_properties(qml/UiSpectrum.qml PROPERTIES QT_RESOURCE_ALIAS UiSpectrum.qml)
 set_source_files_properties(qml/UiChart.qml PROPERTIES QT_RESOURCE_ALIAS UiChart.qml)
+set_source_files_properties(qml/UiSymbol.qml PROPERTIES QT_RESOURCE_ALIAS UiSymbol.qml)
+set_source_files_properties(qml/SymbolLabel.qml PROPERTIES
+    QT_RESOURCE_ALIAS SymbolLabel.qml
+    QT_QML_INTERNAL_TYPE TRUE
+)
+set_source_files_properties(qml/ChamferFrame.qml PROPERTIES
+    QT_RESOURCE_ALIAS ChamferFrame.qml
+    QT_QML_INTERNAL_TYPE TRUE
+)
 set_source_files_properties(qml/InstrumentFrame.qml PROPERTIES
     QT_RESOURCE_ALIAS InstrumentFrame.qml
     QT_QML_INTERNAL_TYPE TRUE
@@ -90,6 +99,7 @@ set_source_files_properties(qml/FocusRing.qml PROPERTIES
     QT_QML_INTERNAL_TYPE TRUE
 )
 set_source_files_properties(qml/Tokens.js PROPERTIES QT_RESOURCE_ALIAS Tokens.js)
+set_source_files_properties(qml/Symbols.js PROPERTIES QT_RESOURCE_ALIAS Symbols.js)
 
 qt_add_qml_module(krelantis_ui
     URI krelantis.ui
@@ -103,12 +113,12 @@ qt_add_qml_module(krelantis_ui
         qml/UiSelect.qml qml/UiSwitch.qml qml/UiToggleButton.qml qml/UiTabBar.qml
         qml/UiListView.qml qml/UiPanel.qml qml/UiDialog.qml qml/UiTitle.qml
         qml/UiStatusIndicator.qml qml/UiKeyValue.qml qml/UiSlider.qml qml/UiProgressBar.qml
-        qml/UiStatusLed.qml qml/UiMenu.qml qml/UiMenuItem.qml qml/UiMenuSeparator.qml qml/UiToolTip.qml qml/UiIcon.qml qml/UiHotkeyField.qml
+        qml/UiStatusLed.qml qml/UiMenu.qml qml/UiMenuItem.qml qml/UiMenuSeparator.qml qml/UiToolTip.qml qml/UiIcon.qml qml/UiSymbol.qml qml/UiHotkeyField.qml
         qml/UiSegmentMeter.qml qml/UiReadout.qml qml/UiVuMeter.qml qml/UiCompass.qml qml/UiChart.qml qml/InstrumentFrame.qml qml/UiWaveform.qml qml/UiSpectrum.qml
-        qml/FocusRing.qml qml/PanelFrame.qml qml/PanelMaterial.qml qml/BackdropRefraction.qml qml/GridLayer.qml
+        qml/FocusRing.qml qml/SymbolLabel.qml qml/ChamferFrame.qml qml/PanelFrame.qml qml/PanelMaterial.qml qml/BackdropRefraction.qml qml/GridLayer.qml
         qml/SceneBloom.qml qml/EmissiveText.qml qml/PhosphorTrail.qml qml/PanelCrt.qml
         qml/CrtPhase.qml qml/CrtTimeline.qml
-    RESOURCES qml/Tokens.js
+    RESOURCES qml/Tokens.js qml/Symbols.js
 )
 target_link_libraries(krelantis_ui PRIVATE Qt6::Quick)
 qt_add_shaders(krelantis_ui ui_shaders
