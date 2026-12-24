@@ -2,7 +2,7 @@
 
 ![Gallery page with panels, switches and sliders](docs/testing/reference/character-violet-settings-windows-d3d11.png)
 
-UI component library and design system for Krelantis applications built with Qt Quick. The Gallery has separate pages for buttons, text fields, selection, switches, navigation, lists, panels, dialogs, status indicators, key-value pairs, sliders, progress bars, measurement instruments and shared effects. Pick one of six colour families, including Neutral, in the sidebar to apply it to every page.
+UI component library and design system for Krelantis applications built with Qt Quick. The Gallery has separate pages for buttons, text fields, selection, switches, navigation, lists, panels, dialogs, status indicators, key-value pairs, sliders, progress bars, measurement instruments and shared effects. Pick one of seven colour families, including Neutral, in the sidebar to apply it to every page.
 
 **Status:** early development (0.1.0). The API may change between versions.
 The module builds and passes its tests with Qt 6.8.3 on Windows x64 (MSVC 2022),
@@ -60,6 +60,14 @@ Item {
 Boolean setting with the keyboard, mouse or by dragging the thumb. Both use a
 required `Theme` instance. [Selection and switch API and usage](docs/design/Selection.md)
 
+`UiWaveform` draws a live waveform from samples between -1 and 1, and
+`UiSpectrum` draws one bar for each value between 0 and 1. Both require a
+`Theme` instance and a `label`.
+
+`UiToggleButton` is a button that stays on or off, for a single mode that
+stands on its own in a toolbar or over content. It has the `checked` property
+and `toggled` signal of a Qt Quick button and requires a `Theme` instance.
+
 `UiTabBar` displays a single page selection as horizontal tabs or vertical
 side navigation. Bind the host's page content to its `currentIndex`.
 [Navigation API and usage](docs/design/UiTabBar.md)
@@ -89,6 +97,11 @@ keeps a label and its live value together in stacked and inline layouts.
 
 `UiIcon` shows an item icon sharply at any scale, with a generated fallback. `UiHotkeyField` records a hotkey combination.
 [Icon and hotkey field API and usage](docs/design/Icon-and-hotkey.md)
+
+`UiSymbol` draws a single-colour outline symbol from a built-in set or from the
+host's path data. Buttons and tabs can show one beside or above their label.
+Set `minimumTargetSize` in the theme for touch-sized controls.
+[Symbol, button and touch size usage](docs/design/Symbols-and-touch.md)
 
 `UiSlider` selects a value within a range. `UiProgressBar` displays
 determinate progress and slows the indeterminate sweep in reduced-motion mode.

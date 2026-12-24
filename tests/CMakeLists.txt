@@ -34,3 +34,15 @@ if(WIN32)
     # Synchronous Qt Quick test captures can stall on Direct3D's vsync pacing.
     set_property(TEST consumer-default APPEND PROPERTY ENVIRONMENT "QSG_NO_VSYNC=1")
 endif()
+
+# A multisampled window is where Qt's recursive layers lose their history.
+add_test(NAME consumer-multisampled
+    COMMAND krelantis-ui-consumer
+        -input "${CMAKE_CURRENT_SOURCE_DIR}/tst_crt.qml"
+        -import "${KRELANTIS_UI_IMPORT_PATH}"
+        -o "consumer-multisampled.txt,txt"
+)
+set_tests_properties(consumer-multisampled PROPERTIES
+    TIMEOUT 30
+    ENVIRONMENT "QT_ENABLE_HIGHDPI_SCALING=0;QT_SCALE_FACTOR=1;QT_QUICK_BACKEND=;QSG_SAMPLES=4;QSG_NO_VSYNC=1"
+)

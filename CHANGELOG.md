@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Added `UiSymbol`, a set of outline symbols that also accepts path data of the host, and symbols on `UiButton` and `UiTabBar`.
+- Added the `minimumTargetSize` token for touch-sized controls, `chamfered` buttons, `UiTabBar.fill` for bottom navigation and the Teal colour family. Existing defaults are unchanged.
+- Fixed the phosphor afterglow, which never appeared in multisampled windows.
+- Allowed longer phosphor afterglow (`persistenceScale` up to 6 on signal surfaces, also exposed on `UiVuMeter`, `UiWaveform` and `UiSpectrum`) and let long trails fade out completely.
+- Added `UiWaveform` and `UiSpectrum`, live signal displays, with Gallery samples and tests.
+- Added `UiToggleButton`, a button that stays on or off and shows its state with a track and thumb, with a Gallery sample and tests.
 - Fixed the grid, panel CRT, bloom and streak effects on WebGL 2 (Qt for WebAssembly), where their shaders did not compile.
 - Made the Green phosphor afterglow adjustable with `persistenceStrength` and a Gallery slider, and reduced it on `UiChart`, where it made the scrolling trace look jerky.
 - Made `UiChart` glide between samples instead of jumping when `sampleInterval` is set.

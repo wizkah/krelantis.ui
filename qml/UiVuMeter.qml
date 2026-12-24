@@ -15,6 +15,8 @@ Item {
     // Labels spread evenly along the scale, for example dB steps.
     property var scaleLabels: ["0", "25", "50", "75", "100"]
     property bool peakHold: true
+    // Afterglow relative to the colour family: 1 is its own, larger values make longer trails.
+    property real persistenceScale: 1
     property bool reducedMotion: theme.effects?.reducedMotion ?? false
 
     readonly property real target: Tokens.bounded(level, 0, 1)
@@ -103,6 +105,7 @@ Item {
         anchors.fill: parent
         theme: meter.theme
         persistenceKey: meter.target
+        persistenceScale: meter.persistenceScale
 
         Shape {
             id: scale

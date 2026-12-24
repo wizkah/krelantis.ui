@@ -176,7 +176,8 @@ Window {
                         { label: qsTr("Amber"), value: "amber" },
                         { label: qsTr("Red"), value: "red" },
                         { label: qsTr("Violet"), value: "violet" },
-                        { label: qsTr("Neutral"), value: "neutral" }
+                        { label: qsTr("Neutral"), value: "neutral" },
+                        { label: qsTr("Teal"), value: "teal" }
                     ]
                 }
             }
@@ -278,6 +279,10 @@ Window {
 
                 DemoPage {
                     NavigationSamples {
+                        Layout.fillWidth: true
+                        theme: base
+                    }
+                    SymbolSamples {
                         Layout.fillWidth: true
                         theme: base
                     }

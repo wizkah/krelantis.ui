@@ -10,7 +10,7 @@ Controls.MenuItem {
 
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset,
                             implicitContentWidth + leftPadding + rightPadding)
-    implicitHeight: Math.max(30, implicitContentHeight + topPadding + bottomPadding)
+    implicitHeight: Math.max(30, theme.minimumTargetSize, implicitContentHeight + topPadding + bottomPadding)
     padding: theme.spacing
     spacing: theme.spacing
     readonly property bool reservesMark: (menu as UiMenu)?.hasCheckableEntry ?? checkable
