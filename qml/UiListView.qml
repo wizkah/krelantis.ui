@@ -111,7 +111,7 @@ ListView {
         hoverEnabled: true
         padding: view.theme.spacing
         width: Math.max(0, view.width - (scrollBar.visible ? scrollBar.width : 0))
-        implicitHeight: Math.max(30, implicitContentHeight + topPadding + bottomPadding)
+        implicitHeight: Math.max(30, view.theme.minimumTargetSize, implicitContentHeight + topPadding + bottomPadding)
         height: implicitHeight
 
         Accessible.role: Accessible.ListItem

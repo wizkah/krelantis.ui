@@ -8,8 +8,8 @@ Controls.Slider {
     required property Theme theme
 
     padding: 4
-    implicitWidth: horizontal ? 200 : 28
-    implicitHeight: horizontal ? 28 : 160
+    implicitWidth: horizontal ? 200 : Math.max(28, theme.minimumTargetSize)
+    implicitHeight: horizontal ? Math.max(28, theme.minimumTargetSize) : 160
     focusPolicy: Qt.StrongFocus
     hoverEnabled: true
     snapMode: Controls.Slider.SnapAlways

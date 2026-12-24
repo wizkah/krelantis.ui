@@ -8,9 +8,19 @@ Controls.Container {
     required property Theme theme
     property alias model: tabs.model
     property int orientation: Qt.Horizontal
+    // Placement of the entries' symbols, as AbstractButton.display. TextUnderIcon suits a bottom bar.
+    property int display: Controls.AbstractButton.TextBesideIcon
+    // Lets horizontal entries share the available width. The bar still scrolls when they do not fit.
+    property bool fill: false
+    readonly property real entriesWidth: {
+        let total = 0
+        for (let index = 0; index < count; ++index)
+            total += itemAt(index)?.implicitWidth ?? 0
+        return total
+    }
 
-    implicitWidth: orientation === Qt.Vertical ? 160 : view.contentWidth
-    implicitHeight: orientation === Qt.Vertical ? view.contentHeight : (count > 0 ? itemAt(0).implicitHeight : 30)
+    implicitWidth: orientation === Qt.Vertical ? 160 : fill ? entriesWidth : view.contentWidth
+    implicitHeight: orientation === Qt.Vertical ? view.contentHeight : (count > 0 ? itemAt(0).implicitHeight : Math.max(30, theme.minimumTargetSize))
     focusPolicy: count > 0 ? Qt.TabFocus : Qt.NoFocus
 
     Accessible.role: Accessible.PageTabList
@@ -75,16 +85,21 @@ Controls.Container {
             required property int index
             required property var modelData
 
+            function entryText(role: string): string {
+                return typeof modelData === "string" ? "" : modelData[role] ?? ""
+            }
+
             text: typeof modelData === "string" ? modelData : modelData.label
             enabled: typeof modelData === "string" || modelData.enabled !== false
             highlighted: control.currentIndex === index
             focusPolicy: Qt.NoFocus
             hoverEnabled: true
-            width: control.orientation === Qt.Vertical ? control.availableWidth : implicitWidth
+            width: control.orientation === Qt.Vertical ? control.availableWidth
+                : control.fill ? Math.max(implicitWidth, control.availableWidth / control.count) : implicitWidth
             height: implicitHeight
             horizontalPadding: 12
             implicitWidth: Math.max(64, implicitContentWidth + leftPadding + rightPadding)
-            implicitHeight: Math.max(30, implicitContentHeight + 10)
+            implicitHeight: Math.max(30, control.theme.minimumTargetSize, implicitContentHeight + 10)
 
             Accessible.role: Accessible.PageTab
             Accessible.name: text
@@ -96,8 +111,13 @@ Controls.Container {
                 control.forceActiveFocus(Qt.MouseFocusReason)
             }
 
-            contentItem: Text {
-                text: tab.text
+            contentItem: SymbolLabel {
+                theme: control.theme
+                label: tab.text
+                symbol: tab.entryText("symbol")
+                symbolPath: tab.entryText("symbolPath")
+                display: control.display
+                mirrored: control.mirrored
                 color: {
                     if (!tab.enabled)
                         return control.theme.disabledText
@@ -105,19 +125,11 @@ Controls.Container {
                         return control.theme.tabSelectedText
                     return tab.hovered ? control.theme.tabHoverText : control.theme.textSecondary
                 }
-                font.family: control.theme.fontFamily
-                font.pixelSize: control.theme.fontSize
-                font.weight: Font.DemiBold
-                font.capitalization: Font.AllUppercase
-                font.letterSpacing: 1.2
                 horizontalAlignment: {
                     if (control.orientation === Qt.Horizontal)
                         return Text.AlignHCenter
                     return control.mirrored ? Text.AlignRight : Text.AlignLeft
                 }
-                verticalAlignment: Text.AlignVCenter
-                elide: Text.ElideRight
-                Accessible.ignored: true
             }
 
             background: Rectangle {

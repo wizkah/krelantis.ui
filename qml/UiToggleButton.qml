@@ -17,7 +17,7 @@ Controls.Button {
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
     implicitWidth: Math.max(64, implicitContentWidth + leftPadding + rightPadding)
-    implicitHeight: 30
+    implicitHeight: Math.max(30, theme.minimumTargetSize)
     horizontalPadding: 10
     spacing: 8
 

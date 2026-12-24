@@ -8,7 +8,7 @@ Controls.Switch {
 
     implicitWidth: Math.max(implicitIndicatorWidth + 2 * padding,
                             implicitContentWidth + leftPadding + rightPadding)
-    implicitHeight: Math.max(26, implicitIndicatorHeight + topPadding + bottomPadding,
+    implicitHeight: Math.max(26, theme.minimumTargetSize, implicitIndicatorHeight + topPadding + bottomPadding,
                              implicitContentHeight + topPadding + bottomPadding)
     padding: 2
     spacing: theme.spacing

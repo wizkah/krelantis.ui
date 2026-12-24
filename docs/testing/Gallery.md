@@ -627,3 +627,21 @@ height grew to 720 pixels.
 In the amber family the CRT scan lines reduce the legibility of the small axis
 labels; contrast was not measured. The animated needle, frame time at high
 update rates, screen readers, other scales, macOS and Linux were not checked.
+
+## Symbols and touch sizes
+
+![Navigation page with symbols and touch-sized controls in the Teal family](reference/symbols-touch-teal-windows-d3d11.png)
+
+Verified on 24 December 2026 on Windows 11 x64 with Qt 6.8.3 and MSVC 2022 at
+1×. The separate host passes with Direct3D and the software renderer (186
+checks each). Covered are the compact and touch heights of eight controls, that
+every symbol draws inside its bounds, symbol placement in left-to-right and
+right-to-left buttons, chamfered corners and a bottom navigation that shares
+the width. The samples were also looked at once in a Chromium browser with
+Qt for WebAssembly.
+
+The Gallery page test fails at the Instruments page, which is 7 pixels taller
+than the minimum window. It fails the same way without this change. The other
+20 Gallery checks pass. The height of menu entries and list rows, vertical
+sliders, real touch devices, screen readers, other scales, macOS and Linux were
+not checked.
